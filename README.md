@@ -72,4 +72,4 @@ Opening `index.html` directly as a file won't work, because browsers block JS mo
 
 ## Credit
 
-The loader motion is adapted from [grumpy-stingray-26](https://uiverse.io/ZacharyCrespin/grumpy-stingray-26) by Zachary Crespin on Uiverse.io, MIT License. See `LICENSE`.
+The loader motion is adapted from [grumpy-stingray-26](https://uiverse.io/ZacharyCrespin/grumpy-stingray-26) by Zachary Crespin on Uiverse.io.

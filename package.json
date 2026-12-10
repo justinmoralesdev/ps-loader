@@ -4,7 +4,6 @@
   "description": "Animated loading indicator built from the PS logo. Plain CSS + JS, no dependencies.",
   "type": "module",
   "private": true,
-  "license": "MIT",
   "scripts": {
     "start": "node serve.js",
     "dev": "node serve.js"
