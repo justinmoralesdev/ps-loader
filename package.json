@@ -6,7 +6,8 @@
   "private": true,
   "license": "MIT",
   "scripts": {
-    "start": "node serve.js"
+    "start": "node serve.js",
+    "dev": "node serve.js"
   },
   "engines": {
     "node": ">=18"

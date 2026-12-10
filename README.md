@@ -63,7 +63,7 @@ The loader is a 3×3 grid. Set the size of one cell with `--cell` (default `32px
 `index.html` shows the loader with a simulated 9-second load. To run it (needs Node 18 or newer, no packages to install):
 
 ```bash
-npm start
+npm run dev   # or: npm start
 ```
 
 Then open http://localhost:8000. To use another port, run `PORT=3000 npm start`.
