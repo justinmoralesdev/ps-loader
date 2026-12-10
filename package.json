@@ -1,0 +1,14 @@
+{
+  "name": "ps-loader",
+  "version": "1.0.0",
+  "description": "Animated loading indicator built from the PS logo. Plain CSS + JS, no dependencies.",
+  "type": "module",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "node serve.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

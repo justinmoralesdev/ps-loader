@@ -60,7 +60,15 @@ The loader is a 3×3 grid. Set the size of one cell with `--cell` (default `32px
 
 ## Demo
 
-`index.html` shows the loader with a simulated 9-second load. Serve the folder (for example `python3 -m http.server`) and open it. Opening the file directly won't work because of how browsers handle JS modules.
+`index.html` shows the loader with a simulated 9-second load. To run it (needs Node 18 or newer, no packages to install):
+
+```bash
+npm start
+```
+
+Then open http://localhost:8000. To use another port, run `PORT=3000 npm start`.
+
+Opening `index.html` directly as a file won't work, because browsers block JS modules loaded that way.
 
 ## Credit
 
