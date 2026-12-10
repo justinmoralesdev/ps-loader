@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PS loader</title>
+  <link rel="stylesheet" href="logo-loader.css">
+  <style>
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center; }
+    .logo-loader { --cell: 48px; }
+  </style>
+</head>
+<body>
+  <div data-logo-loader></div>
+
+  <script type="module">
+    import { createLogoLoader } from './logo-loader.js';
+
+    const loader = createLogoLoader(document.querySelector('[data-logo-loader]'));
+
+    // Demo only: pretend loading takes 9 seconds. In real use, call loader.complete()
+    // when your content is ready.
+    setTimeout(() => loader.complete(), 9000);
+  </script>
+</body>
+</html>

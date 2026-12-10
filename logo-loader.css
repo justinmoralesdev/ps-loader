@@ -1,0 +1,70 @@
+/*
+ * From Uiverse.io by ZacharyCrespin - https://uiverse.io/ZacharyCrespin/grumpy-stingray-26
+ * MIT License, Copyright (c) ZacharyCrespin (Zachary Crespin)
+ *
+ * Adapted: logo colours, transform-only motion, scalable via --cell,
+ * and a "loaded" state that settles the squares into the logo.
+ * The logo's two black cells are left empty, so the page background shows through.
+ */
+
+.logo-loader {
+  --cell: 32px;
+  position: relative;
+  width: calc(var(--cell) * 3);
+  height: calc(var(--cell) * 3);
+  rotate: 45deg;
+}
+
+.logo-loader__square {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  width: var(--cell);
+  height: var(--cell);
+  /* 28/32 = the original 2px margin around each square */
+  transform: scale(0.875);
+  animation: logo-loader-path var(--loop, 6s) ease-in-out infinite both;
+}
+
+.logo-loader__square:nth-of-type(1) { animation-delay: calc(var(--loop, 6s) * -1 / 7); }
+.logo-loader__square:nth-of-type(2) { animation-delay: calc(var(--loop, 6s) * -2 / 7); }
+.logo-loader__square:nth-of-type(3) { animation-delay: calc(var(--loop, 6s) * -3 / 7); }
+.logo-loader__square:nth-of-type(4) { animation-delay: calc(var(--loop, 6s) * -4 / 7); }
+.logo-loader__square:nth-of-type(5) { animation-delay: calc(var(--loop, 6s) * -5 / 7); }
+.logo-loader__square:nth-of-type(6) { animation-delay: calc(var(--loop, 6s) * -6 / 7); }
+.logo-loader__square:nth-of-type(7) { animation-delay: calc(var(--loop, 6s) * -7 / 7); }
+
+.logo-loader__tile {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color);
+}
+
+/* Same path as the original, on a faster 6s cycle (original: 10s); translate % = one cell. */
+@keyframes logo-loader-path {
+  0%, 10.5%   { transform: translate(0, 0)       scale(0.875); }
+  12.5%, 23%  { transform: translate(100%, 0)    scale(0.875); }
+  25%, 35.5%  { transform: translate(200%, 0)    scale(0.875); }
+  37.5%, 48%  { transform: translate(200%, 100%) scale(0.875); }
+  50%, 60.5%  { transform: translate(100%, 100%) scale(0.875); }
+  62.5%, 73%  { transform: translate(100%, 200%) scale(0.875); }
+  75%, 85.5%  { transform: translate(0, 200%)    scale(0.875); }
+  87.5%, 98%  { transform: translate(0, 100%)    scale(0.875); }
+  100%        { transform: translate(0, 0)       scale(0.875); }
+}
+
+/* Reduced motion: no travelling or rotation. The logo sits still and pulses softly. */
+@media (prefers-reduced-motion: reduce) {
+  .logo-loader { rotate: none; }
+  .logo-loader__square {
+    transform: translate(calc(var(--x) * 100%), calc(var(--y) * 100%));
+    animation: logo-loader-pulse 1.6s ease-in-out infinite alternate;
+  }
+  .logo-loader.is-loaded .logo-loader__square { animation: none; }
+}
+
+@keyframes logo-loader-pulse {
+  from { opacity: 1; }
+  to   { opacity: 0.45; }
+}
