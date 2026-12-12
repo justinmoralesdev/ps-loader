@@ -1,6 +1,6 @@
 # PS loader
 
-An animated loading indicator built from the PS logo. No dependencies and no build step: one CSS file and one JS file.
+An animated loading indicator built from the PS logo. The loader itself has no dependencies and no build step: one CSS file and one JS file, in `lib/logo-loader/`. The demo page runs on Next.js.
 
 ## What it does
 
@@ -13,7 +13,7 @@ The logo's two empty cells are transparent, so the page background shows through
 
 ## Use it
 
-Copy `logo-loader.css` and `logo-loader.js` into your project.
+Copy `lib/logo-loader/logo-loader.css` and `lib/logo-loader/logo-loader.js` into your project (plus `logo-loader.d.ts` for TypeScript).
 
 ```html
 <link rel="stylesheet" href="logo-loader.css">
@@ -34,7 +34,13 @@ Copy `logo-loader.css` and `logo-loader.js` into your project.
 |---|---|
 | `loader.complete()` | Loading is done. Finishes on the logo. Returns a promise that resolves once it has landed. |
 | `loader.reset()` | Start loading again from the logo. |
+| `loader.destroy()` | Stop everything and empty the element, e.g. when a React component unmounts. |
 | `loader.state` | `'loading'` or `'loaded'` |
+
+### In React or Next.js
+
+The module reads `window` when it loads, so import it on the client inside an effect and
+destroy it on unmount. `components/LogoLoaderDemo.tsx` is a working example.
 
 ### Size
 
@@ -56,19 +62,20 @@ The loader is a 3×3 grid. Set the size of one cell with `--cell` (default `32px
 
 ## Logo
 
-`logo.svg` is the static logo on its own. It has the same colours as the loader, and its two empty cells are transparent.
+`public/logo.svg` is the static logo on its own. It has the same colours as the loader, and its two empty cells are transparent.
 
 ## Demo
 
-`index.html` shows the loader with a simulated 9-second load. To run it (needs Node 18 or newer, no packages to install):
+`app/page.tsx` shows the loader with a simulated 9-second load (Next.js 16, static export).
+Needs Node 20.9 or newer:
 
 ```bash
-npm run dev   # or: npm start
+npm install
+npm run dev -- --port 5175
 ```
 
-Then open http://localhost:8000. To use another port, run `PORT=3000 npm start`.
-
-Opening `index.html` directly as a file won't work, because browsers block JS modules loaded that way.
+Then open http://localhost:5175. `npm run build` writes the static demo to `out/`, which any
+static host can serve.
 
 ## Credit
 

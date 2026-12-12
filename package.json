@@ -1,14 +1,25 @@
 {
   "name": "ps-loader",
-  "version": "1.0.0",
-  "description": "Animated loading indicator built from the PS logo. Plain CSS + JS, no dependencies.",
-  "type": "module",
+  "version": "1.1.0",
+  "description": "Animated loading indicator built from the PS logo. The loader itself is plain CSS + JS; the demo runs on Next.js.",
   "private": true,
   "scripts": {
-    "start": "node serve.js",
-    "dev": "node serve.js"
+    "dev": "next dev",
+    "build": "next build",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^5.9.3"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=20.9"
   }
 }
